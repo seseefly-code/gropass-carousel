@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법인설립 필요 서류 및 절차 안내 - 온솔루션</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+  :root {
+    --navy: #0A1F44;
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --yellow: #FCD34D;
+    --ink: #1E293B;
+    --muted: #64748B;
+    --line: #CBD5E1;
+    --line-dark: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #E2E8F0; }
+  body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #FFFFFF;
+    padding: 18mm 16mm 14mm;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+    position: relative;
+  }
+  .page::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 70%, var(--yellow) 100%);
+  }
+
+  /* ───── 로고 ───── */
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 14mm;
+  }
+  .brand .mark {
+    width: 54px; height: 54px;
+    background: var(--navy);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.04em;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand .mark::after {
+    content: "";
+    position: absolute;
+    right: -10px; bottom: -10px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: 0.9;
+  }
+  .brand .mark span { position: relative; z-index: 1; }
+  .brand .name { line-height: 1.05; }
+  .brand .name .ko {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.03em;
+  }
+  .brand .name .ko em { font-style: normal; color: var(--blue); }
+  .brand .name .en {
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ───── 표 ───── */
+  table.sheet {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid var(--line-dark);
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+  table.sheet th, table.sheet td {
+    border: 1px solid var(--line-dark);
+    vertical-align: top;
+  }
+  table.sheet th.title {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  table.sheet th.title small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #BFDBFE;
+    letter-spacing: 0.04em;
+  }
+  table.sheet td.label {
+    width: 34mm;
+    background: var(--blue-light);
+    color: var(--navy);
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  table.sheet td.label small {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--blue);
+  }
+  table.sheet td.body { padding: 12px 14px 12px; }
+
+  .item { margin-bottom: 9px; }
+  .item .no {
+    display: inline-block;
+    min-width: 18px; height: 18px;
+    line-height: 18px;
+    border-radius: 5px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .item .h { font-weight: 700; color: var(--navy); font-size: 12px; }
+  .item .d { padding-left: 24px; color: var(--ink); }
+  .item .d .note { color: var(--muted); }
+  .arrow { color: var(--blue); font-weight: 700; margin-right: 4px; }
+
+  .alert {
+    margin: 10px 0 10px;
+    padding: 7px 10px;
+    background: #FFFBEB;
+    border-left: 4px solid var(--yellow);
+    font-weight: 700;
+    color: #92400E;
+    border-radius: 0 6px 6px 0;
+  }
+  .divider {
+    border: 0;
+    border-top: 1.5px dashed var(--line-dark);
+    margin: 10px 0;
+  }
+  .contact {
+    margin-top: 6px;
+    padding: 8px 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+  }
+  .contact a { color: var(--blue); font-weight: 700; text-decoration: none; }
+
+  .sec { margin-bottom: 10px; }
+  .sec:last-child { margin-bottom: 0; }
+  .sec .st {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+  .sec .st::before {
+    content: "◆";
+    color: var(--blue);
+    font-size: 10px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .sec p { padding-left: 16px; }
+  .sec .ex { padding-left: 16px; color: var(--muted); }
+  .sec .ex b { color: var(--ink); font-weight: 600; }
+  .steps {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding-left: 16px;
+    flex-wrap: wrap;
+  }
+  .steps .chip {
+    background: var(--blue-light);
+    color: #1D4ED8;
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .steps .sep { color: var(--line-dark); font-weight: 700; }
+  .formula {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: #F1F5F9;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ───── 푸터 ───── */
+  .footer {
+    margin-top: auto;
+    padding-top: 12mm;
+    text-align: center;
+    line-height: 1.75;
+  }
+  .footer .co {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .footer .co span { color: var(--blue); }
+  .footer .addr, .footer .tel { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .footer .ceo { font-size: 11.5px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+  .footer .web { font-size: 10.5px; color: var(--muted); margin-top: 6px; letter-spacing: 0.02em; }
+  .footer .seal {
+    width: 44px; height: 44px;
+    margin: 10px auto 0;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  /* 미입력 항목 표시 — 실제 값으로 교체 후 class 제거 */
+  .fill {
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 0 4px;
+    border-radius: 3px;
+    border-bottom: 1px dashed #D97706;
+  }
+
+  @media print {
+    html, body { background: #FFFFFF; padding: 0; }
+    .page { box-shadow: none; width: auto; min-height: auto; padding: 14mm 14mm 10mm; }
+    @page { size: A4; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 로고 -->
+  <div class="brand">
+    <div class="mark"><span>온</span></div>
+    <div class="name">
+      <div class="ko">온<em>솔루션</em></div>
+      <div class="en">OnSolution · Business Consulting</div>
+    </div>
+  </div>
+
+  <!-- 본문 표 -->
+  <table class="sheet">
+    <tr>
+      <th class="title" colspan="2">
+        필요 서류 및 절차 안내
+        <small>법인설립 (발기설립)</small>
+      </th>
+    </tr>
+
+    <!-- 1행: 필요 서류 -->
+    <tr>
+      <td class="label" rowspan="2">
+        법인설립<br>(발기설립)
+        <small>필요 서류 · 절차</small>
+      </td>
+      <td class="body">
+        <div class="item">
+          <div class="h"><span class="no">1</span>발기인 (주주)</div>
+          <div class="d">인감도장, 인감증명서 1통</div>
+        </div>
+        <div class="item">
+          <div class="h"><span class="no">2</span>이사 (대표이사 포함) 및 감사</div>
+          <div class="d">
+            인감도장, 인감증명서, 주민등록초본
+            <span class="note">(인감증명서는 전자발급용은 사용할 수 없습니다. 주민센터에서 발급한 것만 사용 가능.)</span>
+          </div>
+        </div>
+        <div class="item">
+          <div class="h"><span class="no">3</span>대표자 (최대주주) 명의의 잔고증명서</div>
+          <div class="d">
+            <span class="arrow">→</span>대표자 명의의 개인계좌여야 함. <span class="note">(사업자 통장 불가)</span>
+          </div>
+        </div>
+
+        <div class="alert">▶ 모든 서류는 발행일로부터 3개월 이내의 것이어야 합니다.</div>
+
+        <hr class="divider">
+
+        <p>
+          위 서류 및 도장을 하단 주소지로 퀵 또는 우편으로 보내주시거나,
+          서류를 스캔하여 먼저 보내주신 후 날인하실 서류들이 작성되면 일정 조율 후
+          온솔루션 담당자가 방문하여 원본 전달 및 날인해드리면 됩니다.
+        </p>
+        <div class="contact">
+          메일주소는 <a href="mailto:contact@onsolution.kr"><span class="fill">contact@onsolution.kr</span></a> 입니다.
+        </div>
+      </td>
+    </tr>
+
+    <!-- 2행: 절차 / 임원 / 등록면허세 -->
+    <tr>
+      <td class="body">
+        <div class="sec">
+          <div class="st">절차</div>
+          <div class="steps">
+            <span class="chip">① 법인설립</span><span class="sep">›</span>
+            <span class="chip">② 사업자등록</span><span class="sep">›</span>
+            <span class="chip">③ 법인 통장 개설</span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="st">주식없는 임원 (발기인이 아니었던 임원)</div>
+          <p>자본금이 10억 미만인 경우 1인 법인도 가능하지만 조사보고자를 선임하여야 하므로 주식 없는 임원(사내이사 또는 감사)이 필요합니다.</p>
+          <p class="ex">ex) 대표님이 주식이 없고, 다른 분이 주식 100%인 경우 <b>→ 가능</b></p>
+          <p class="ex">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;대표님이 주식 100%이면 주식 없는 감사나 사내이사를 선임하여야 함.</p>
+        </div>
+
+        <div class="sec">
+          <div class="st">등록면허세</div>
+          <p><span class="formula">자본금 × 0.4%</span></p>
+          <p>단, 등록세가 112,500원 미만이면 112,500원으로 함.</p>
+          <p>서울·인천 등 과밀억제지역은 <span class="formula">자본금 × 1.2%</span></p>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <div class="co">온<span>솔루션</span> <span style="color:var(--muted);font-weight:600;font-size:11px;">OnSolution</span></div>
+    <div class="addr"><span class="fill">주소를 입력하세요 (예: 서울 ○○구 ○○로 00, 0층)</span></div>
+    <div class="tel">T. <span class="fill">00-0000-0000</span>&nbsp;&nbsp;F. <span class="fill">00-0000-0000</span></div>
+    <div class="ceo">대표 정프로</div>
+    <div class="web">onsolution.kr</div>
+    <div class="seal">ONS</div>
+  </div>
+
+</div>
+</body>
+</html>
